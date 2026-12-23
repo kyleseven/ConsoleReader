@@ -29,7 +29,17 @@ object MainConfig : ConfigLoader("config.yml") {
         get() = _logColor
 
     val forbiddenCommands: List<String>
-        get() = config.getStringList("forbidden_commands")
+        get() {
+            val default = listOf("op", "deop")
+            val key = "forbidden_commands"
+
+            // An empty list is allowed, but a missing one is probably a mistake
+            return when {
+                config.isList(key) -> config.getStringList(key)
+                config.isString(key) -> listOf(config.getString(key)!!)
+                else -> default
+            }
+        }
 
     val regexFilters: List<String>
         get() = _regexFilters
@@ -75,6 +85,7 @@ object MainConfig : ConfigLoader("config.yml") {
         _regexFilters.addAll(validRegexFilters.map { it.pattern() })
     }
 
+    // Keeps the current config and throws an exception if the new one is invalid
     fun reload() {
         config = loadConfig()
         parseLogColor()

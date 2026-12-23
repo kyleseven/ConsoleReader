@@ -16,6 +16,7 @@ import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
+import java.util.logging.Level
 
 @CommandAlias("cr|consolereader")
 @Description("Use the ConsoleReader plugin.")
@@ -272,7 +273,13 @@ class MainCommand : BaseCommand() {
     @CommandPermission("consolereader.reload")
     @Description("Reload the plugin configuration.")
     fun onReload(sender: CommandSender) {
-        MainConfig.reload()
+        try {
+            MainConfig.reload()
+        } catch (e: Exception) {
+            ConsoleReader.instance.logger.log(Level.SEVERE, "Could not reload config.yml.", e)
+            sender.sendError("Error: Could not load config.yml. Check the console for details.")
+            return
+        }
         LogAppenderManager.reloadFilters()
         sender.sendPrefixMsg("Configuration reloaded.")
     }
