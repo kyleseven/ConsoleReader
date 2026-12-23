@@ -37,6 +37,7 @@ Place the `ConsoleReader.jar` file into your `plugins/` directory and start the 
     - `log_color`: The color of the console in the chat. Supports the colors
       listed [here](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/ChatColor.html) and hex colors like `'#55FFFF'`.
     - `forbidden_commands`: A list of commands that will be blocked if used with `/cr exec`
+        - Aliases need to be listed separately.
     - `filters`: A list of regular expressions that if matched with a log message, the message will not be shown.
 
 ## Usage

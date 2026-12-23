@@ -215,11 +215,10 @@ class MainCommand : BaseCommand() {
             return
         }
 
-        for (forbiddenCommand in MainConfig.forbiddenCommands) {
-            if (command.startsWith(forbiddenCommand, ignoreCase = true)) {
-                player.sendError("Error: The /$forbiddenCommand command may only be used in the real console.")
-                return
-            }
+        val forbiddenCommand = findForbiddenCommand(command, MainConfig.forbiddenCommands)
+        if (forbiddenCommand != null) {
+            player.sendError("Error: The /$forbiddenCommand command may only be used in the real console.")
+            return
         }
 
         if (!LogAppenderManager.isReading(player)) {

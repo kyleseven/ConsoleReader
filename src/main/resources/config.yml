@@ -11,6 +11,7 @@ prefix: '&8[&3CR&8] &7'
 log_color: 'GRAY'
 
 # Commands that cannot be executed with /cr exec
+# Aliases need to be listed separately.
 forbidden_commands:
   - 'op'
   - 'deop'
