@@ -115,6 +115,17 @@ object LogAppenderManager {
         }
     }
 
+    // A player can lose the permission while reading
+    private fun stopReadersWithoutPermission() {
+        for (logReader in logReaders.values.toList()) {
+            val player = logReader.player
+            if (!player.hasPermission("consolereader.read")) {
+                stopReading(player)
+                player.sendPrefixMsg("Console reading disabled. You no longer have permission.")
+            }
+        }
+    }
+
     /*
     Do not log anything from here.
     It would be queued by the appender and sent back to the readers.
@@ -123,6 +134,7 @@ object LogAppenderManager {
         if (logReaders.values.removeIf { it.isExpired() }) {
             updateSendTask()
         }
+        stopReadersWithoutPermission()
 
         val droppedCount = logAppender.takeDroppedCount()
         if (droppedCount > 0) {

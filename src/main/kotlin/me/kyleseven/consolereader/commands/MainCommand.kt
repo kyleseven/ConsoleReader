@@ -222,7 +222,9 @@ class MainCommand : BaseCommand() {
             return
         }
 
-        if (!LogAppenderManager.isReading(player)) {
+        if (!player.hasPermission("consolereader.read")) {
+            player.sendPrefixMsg("Executing command. You do not have permission to read the console output.")
+        } else if (!LogAppenderManager.isReading(player)) {
             player.sendPrefixMsg("Temporarily enabling console reading for 5 seconds.")
             LogAppenderManager.startReadingTemp(player, 5)
         }

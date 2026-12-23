@@ -55,5 +55,6 @@ Place the `ConsoleReader.jar` file into your `plugins/` directory and start the 
 - `consolereader.read` allows access to `read`, `list`, `help`, and `version` subcommands.
 - `consolereader.read.others` allows for toggling console reading for other players.
 - `consolereader.execute` allows access to the `execute` subcommand.
+    - `consolereader.read` is also needed to see the output.
     - WARNING! Only give this permission to people you trust 100%!
 - `consolereader.reload` allows access to the `reload` subcommand.
