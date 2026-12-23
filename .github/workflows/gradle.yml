@@ -9,14 +9,17 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
     - name: Set up Java 25
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
         java-version: '25'
@@ -29,3 +32,4 @@ jobs:
       with:
         name: ConsoleReader
         path: build/libs/*.jar
+        if-no-files-found: error
